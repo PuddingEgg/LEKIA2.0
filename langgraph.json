@@ -1,0 +1,8 @@
+{
+    "dependencies": ["."],
+    "graphs": {
+      "LEKIA 2.0": "./agent.py:studio_compiled_graph",
+      "Cognitive Layer": "./persona_graph/graph.py:persona_graph"
+    },
+    "env": ".env"
+  }

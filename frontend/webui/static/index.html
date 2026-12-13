@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEKIA 2.0 · CBT Journey</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260325e">
+</head>
+<body class="text-mode">
+  <div class="page-shell">
+    <section class="stage-panel">
+      <div class="stage-header">
+        <div class="stage-heading">
+          <div class="visually-hidden">
+            <p class="eyebrow">LEKIA 2.0</p>
+            <h1 id="modelTitle">Loading…</h1>
+          </div>
+          <div class="stage-status-row">
+            <span id="statusText" class="status-badge status-idle">Ready</span>
+            <span id="stageBadge" class="status-badge status-stage">Not started</span>
+          </div>
+        </div>
+        <div class="stage-actions">
+          <button id="zoomOutButton" class="toolbar-button" type="button">Zoom Out</button>
+          <button id="zoomResetButton" class="toolbar-button" type="button">Reset View</button>
+          <button id="zoomInButton" class="toolbar-button" type="button">Zoom In</button>
+        </div>
+      </div>
+
+      <div id="live2dStage" class="live2d-stage">
+        <div id="stageBackgroundImage" class="stage-background-image" hidden></div>
+        <canvas id="live2dCanvas"></canvas>
+        <div class="stage-light stage-light-back"></div>
+        <div class="stage-light stage-light-rim"></div>
+        <div class="stage-gradient"></div>
+        <div class="stage-vignette"></div>
+        <div class="stage-grain"></div>
+      </div>
+
+      <section id="journeyPanel" class="journey-panel" aria-labelledby="journeyTitle">
+        <div class="journey-header">
+          <div>
+            <p class="eyebrow">CBT Journey</p>
+            <h2 id="journeyTitle">Conversation stages</h2>
+          </div>
+          <div class="journey-header-actions">
+            <span id="journeyPulse" class="journey-pulse">Waiting for the first turn</span>
+            <button
+              id="journeyToggleButton"
+              class="journey-toggle-button"
+              type="button"
+              aria-expanded="true"
+              aria-controls="journeyBody"
+            >
+              Collapse
+            </button>
+          </div>
+        </div>
+
+        <div id="journeyBody" class="journey-body">
+          <div id="stageRail" class="stage-rail" aria-label="CBT stage journey"></div>
+
+          <div class="journey-grid">
+            <article class="journey-card">
+              <p class="journey-label">Current State</p>
+              <div id="journeySnapshot" class="journey-snapshot"></div>
+            </article>
+
+            <article class="journey-card">
+              <p class="journey-label">Decision Rationale</p>
+              <div id="journeyReason" class="journey-reason"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <aside class="chat-panel">
+      <div class="chat-main">
+        <div class="panel-header panel-header-compact">
+          <div class="panel-brand">
+            <p class="eyebrow">LEKIA 2.0</p>
+            <h2 class="panel-brand-title">Emotional Support</h2>
+          </div>
+          <div class="panel-actions">
+            <button id="resetButton" class="text-button" type="button">New Chat</button>
+          </div>
+        </div>
+
+        <section class="messages-section" aria-label="Current conversation">
+          <div id="messages" class="messages" aria-live="polite"></div>
+        </section>
+
+        <form id="chatForm" class="composer">
+          <div class="composer-field">
+            <textarea
+              id="messageInput"
+              rows="4"
+              maxlength="4000"
+              placeholder="Send what you want to say to Lekia…"
+            ></textarea>
+            <button
+              id="composerActionButton"
+              class="composer-action-button is-mic"
+              type="button"
+              aria-label="Voice input"
+              aria-pressed="false"
+            >
+              <span class="composer-action-icon composer-action-icon-mic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 15.5a3.5 3.5 0 0 0 3.5-3.5V7a3.5 3.5 0 1 0-7 0v5a3.5 3.5 0 0 0 3.5 3.5Zm6-3.5a1 1 0 0 0-2 0 4 4 0 0 1-8 0 1 1 0 0 0-2 0 6 6 0 0 0 5 5.91V21a1 1 0 1 0 2 0v-3.09A6 6 0 0 0 18 12Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="composer-action-icon composer-action-icon-send" aria-hidden="true">&gt;</span>
+            </button>
+            <span
+              id="asrIndicator"
+              class="asr-indicator is-loading"
+              role="status"
+              aria-live="polite"
+              title="Preparing browser speech recognition…"
+            >
+              <span class="asr-indicator-dot" aria-hidden="true"></span>
+              <span id="asrIndicatorText" class="visually-hidden">Preparing browser speech recognition…</span>
+            </span>
+          </div>
+          <div>
+            <label class="checkbox">
+              <input id="ttsToggle" type="checkbox">
+              <span>Read replies aloud via Edge TTS</span>
+            </label>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js?v=20260325e"></script>
+</body>
+</html>
